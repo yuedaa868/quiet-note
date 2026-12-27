@@ -2,6 +2,15 @@
 
 移动应用软件开发 · 第12周“本地数据存储”。仓库原先是“静记”HTML 高保真原型，本阶段把原型落地为 Flutter Windows 应用，完整实现 `local_store` 的三步功能。原 HTML 原型与样式参数文档保留在 `prototype/`。
 
+## 阶段三总报告
+
+阶段作业三总报告（含作业 8～11、4 张 Widget 图与 19 张全屏截图）在 [`docs/stage3/`](docs/stage3/)：
+
+- [阶段作业三报告 DOCX](docs/stage3/mapp-stage-3-report-20251060268-王跃达.docx)
+- [阶段作业三报告 PDF](docs/stage3/mapp-stage-3-report-20251060268-王跃达.pdf)
+- [Widget 图](docs/stage3/widgets/)
+- [全屏截图](docs/stage3/screenshots/)
+
 ## 已实现
 
 - 主题记忆：`ThemeMode.system/light/dark` 写入 `shared_preferences`；启动异步读回，缺失或损坏时回退 `ThemeMode.system`。
