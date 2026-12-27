@@ -37,9 +37,15 @@ class _HomePageState extends State<HomePage> {
     _searchController.text = _query;
     _load();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (widget.demo == 'editor_error' && mounted && !_openedDemoEditor) {
+      if ((widget.demo == 'editor_error' || widget.demo == 'editor_edit') &&
+          mounted &&
+          !_openedDemoEditor) {
         _openedDemoEditor = true;
-        _openEditor(autoValidate: true);
+        if (widget.demo == 'editor_error') {
+          _openEditor(autoValidate: true);
+        } else {
+          _openFirstForDemo();
+        }
       }
     });
   }
@@ -58,6 +64,12 @@ class _HomePageState extends State<HomePage> {
       _notes = notes;
       _loading = false;
     });
+  }
+
+  Future<void> _openFirstForDemo() async {
+    final notes = await widget.db.query();
+    if (!mounted || notes.isEmpty) return;
+    await _openEditor(note: notes.first);
   }
 
   Future<void> _openEditor({Note? note, bool autoValidate = false}) async {

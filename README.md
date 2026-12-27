@@ -23,6 +23,7 @@ flutter run -d windows
 ```powershell
 $env:APP_DEMO='list'          # 写入/展示示例笔记
 $env:APP_DEMO='editor_error'  # 直接打开新建页并显示必填校验错误
+$env:APP_DEMO='editor_edit'   # 打开第一条笔记的编辑页，验证修改/删除入口
 $env:APP_DEMO='search_empty'  # 使用不存在的关键词触发空结果
 $env:APP_DEMO='export'        # 打开设置页并自动导出 JSON
 $env:APP_DEMO='settings'      # 打开设置页
